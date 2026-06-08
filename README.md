@@ -198,7 +198,7 @@ npm run build
 
 ### Global Installation (NPM)
 ```bash
-npm install -g @zencoderai/slack-mcp-server
+npm install -g @sigmacomputing/slack-mcp-server
 ```
 
 ### Docker Installation
@@ -206,11 +206,6 @@ npm install -g @zencoderai/slack-mcp-server
 # Build the Docker image locally
 docker build -t slack-mcp-server .
 
-# Or pull from Docker Hub
-docker pull zencoderai/slack-mcp:latest
-
-# Or pull a specific version
-docker pull zencoderai/slack-mcp:1.0.0
 ```
 
 ## Configuration
@@ -290,26 +285,26 @@ AUTH_TOKEN=mytoken node dist/index.js --transport http
 docker run --rm \
   -e SLACK_BOT_TOKEN="xoxb-your-bot-token" \
   -e SLACK_TEAM_ID="your-team-id" \
-  zencoderai/slack-mcp:latest
+  slack-mcp-server
 
 # Run with HTTP transport on port 3000
 docker run --rm -p 3000:3000 \
   -e SLACK_BOT_TOKEN="xoxb-your-bot-token" \
   -e SLACK_TEAM_ID="your-team-id" \
-  zencoderai/slack-mcp:latest --transport http
+  slack-mcp-server --transport http
 
 # Run with HTTP transport on custom port
 docker run --rm -p 8080:8080 \
   -e SLACK_BOT_TOKEN="xoxb-your-bot-token" \
   -e SLACK_TEAM_ID="your-team-id" \
-  zencoderai/slack-mcp:latest --transport http --port 8080
+  slack-mcp-server --transport http --port 8080
 
 # Run with custom auth token
 docker run --rm -p 3000:3000 \
   -e SLACK_BOT_TOKEN="xoxb-your-bot-token" \
   -e SLACK_TEAM_ID="your-team-id" \
   -e AUTH_TOKEN="mytoken" \
-  zencoderai/slack-mcp:latest --transport http
+  slack-mcp-server --transport http
 ```
 
 #### Using Docker Compose
@@ -320,10 +315,8 @@ version: '3.8'
 
 services:
   slack-mcp:
-    # Use published image:
-    image: zencoderai/slack-mcp:latest
-    # Or build locally:
-    # build: .
+    build: .
+    image: slack-mcp-server:local
     environment:
       - SLACK_BOT_TOKEN=xoxb-your-bot-token
       - SLACK_TEAM_ID=your-team-id
